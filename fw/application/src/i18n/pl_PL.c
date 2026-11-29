@@ -27,6 +27,7 @@ const char * const lang_pl_PL[_L_COUNT] = {
     [_L_APP_SET_SHOW_MEM_USAGE] = "Wskaźnik Pamięci",
     [_L_APP_SET_HIBERNATE] = "Szybkie Wybudzanie",
     [_L_APP_SET_SLEEP_TIMEOUT] = "Opóźnienie Uśpienia",
+    [_L_APP_SET_FAKE_SLEEP] = "Sleep Level",
     [_L_APP_SET_LANGUAGE] = "Język",
     [_L_APP_SET_GO_SLEEP] = "Uśpij Teraz",
     [_L_APP_SET_DFU] = "Aktualizacja Oprogramowania",

@@ -97,6 +97,7 @@
 #include "cache.h"
 #include "i18n/language.h"
 #include "settings.h"
+#include "fake_sleep.h"
 
 #define APP_SCHED_MAX_EVENT_SIZE 4 /**< Maximum size of scheduler events. */
 #define APP_SCHED_QUEUE_SIZE 16    /**< Maximum number of events in the scheduler queue. */
@@ -168,6 +169,11 @@ static bool shutdown_handler(nrf_pwr_mgmt_evt_t event) {
         settings_save();
 
         hal_spi_flash_sleep();
+
+        // Fake sleep ("Sleep Level" setting) for boards that cut power in System OFF
+        if (settings_get_data()->fake_sleep_level > 0) {
+            fake_sleep_run(settings_get_data()->fake_sleep_level); // does not return
+        }
 
         err_code = bsp_wakeup_button_enable(BTN_ID_SLEEP);
         APP_ERROR_CHECK(err_code);
