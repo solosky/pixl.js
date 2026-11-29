@@ -27,6 +27,7 @@ const char * const lang_it_IT[_L_COUNT] = {
     [_L_APP_SET_SHOW_MEM_USAGE] = "Memoria usata",
     [_L_APP_SET_HIBERNATE] = "Risveglio rapido",
     [_L_APP_SET_SLEEP_TIMEOUT] = "Timeout di sospensione",
+    [_L_APP_SET_FAKE_SLEEP] = "Sleep Level",
     [_L_APP_SET_LANGUAGE] = "Lingua",
     [_L_APP_SET_GO_SLEEP] = "",
     [_L_APP_SET_DFU] = "Aggiornamento firmware",

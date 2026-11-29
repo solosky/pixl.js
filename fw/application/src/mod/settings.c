@@ -36,6 +36,7 @@ const settings_data_t def_settings_data = {.backlight = 0,
                                             .amiidb_sort_column = 0,
                                             .chameleon_slot_num = 8,
                                             .amiibolink_mode = 0, // 0 = not set, use default (manual)
+                                            .fake_sleep_level = 0,
                                         };
 
 settings_data_t m_settings_data = {0};
@@ -74,6 +75,7 @@ static void validate_settings() {
     INT8_VALIDATE(m_settings_data.language, 0, LANGUAGE_COUNT - 1, LANGUAGE_EN_US);
     INT8_VALIDATE(m_settings_data.amiidb_data_slot_num, 1, 100, 20);
     INT8_VALIDATE(m_settings_data.chameleon_slot_num, 8, 50, 8);
+    INT8_VALIDATE(m_settings_data.fake_sleep_level, 0, 3, 0);
     INT8_VALIDATE(m_settings_data.chameleon_default_slot_index, 0, m_settings_data.chameleon_slot_num, INVALID_SLOT_INDEX);
     
     // Validate amiibolink_mode: 0 = not set, 1-4 are valid modes
